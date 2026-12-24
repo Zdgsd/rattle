@@ -1,0 +1,23 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+//! The four float Duration accessors are const fn, as they are in rustc, so a
+//! constant seconds value reads back at compile time. If any accessor loses
+//! its const, this program stops compiling.
+
+use std::time::Duration;
+
+const SECS_F64: f64 = Duration::from_millis(1500).as_secs_f64();
+const SECS_F32: f32 = Duration::from_millis(1500).as_secs_f32();
+const RATIO_F64: f64 = Duration::from_millis(3000).div_duration_f64(Duration::from_millis(1500));
+const RATIO_F32: f32 = Duration::from_millis(3000).div_duration_f32(Duration::from_millis(1500));
+
+fn main() -> u8
+    ensures { result ≡ 0 }
+{
+    let _ = SECS_F64;
+    let _ = SECS_F32;
+    let _ = RATIO_F64;
+    let _ = RATIO_F32;
+    0
+}
